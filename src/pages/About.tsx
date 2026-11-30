@@ -40,7 +40,7 @@ export const About: React.FC = () => {
     <div className="pt-32 pb-24 px-4 md:px-6 relative overflow-hidden">
       {/* Background Watermark */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none -z-10">
-        <Logo height={800} showText={false} className="rotate-12" />
+        <Logo height={800} className="rotate-12" />
       </div>
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto mb-32">
@@ -106,7 +106,7 @@ export const About: React.FC = () => {
       <section className="max-w-7xl mx-auto mb-32">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">Our Process</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+          <p className="text-brand-text/70 max-w-2xl mx-auto text-lg">
             A streamlined, collaborative approach to bringing your vision to life.
           </p>
         </div>

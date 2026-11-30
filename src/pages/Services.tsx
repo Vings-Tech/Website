@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Code, Palette, Zap, GraduationCap, CheckCircle2, ArrowRight, ExternalLink, Globe, Smartphone, Layout, Search, Shield } from 'lucide-react';
 import { cn } from '../utils/cn';
@@ -82,7 +83,7 @@ const projects = [
   {
     title: 'Nova Tech Company Website',
     description: 'A modern, high-performance IT solutions company website designed to showcase UI',
-    image: 'public/company.png',
+    image: '/company.png',
     tech: ['React', 'Tailwind CSS', 'Vite'],
     link: 'https://project-5-nt.vercel.app/',
     target: '_blank'
@@ -273,6 +274,8 @@ export const Services: React.FC = () => {
                 <p className="text-brand-text/80 text-sm mb-6 line-clamp-2">{project.description}</p>
                 <a
                   href={project.link}
+                  target={project.target}
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-cyan-400 font-bold hover:text-brand-text transition-colors"
                 >
                   Live Preview <ExternalLink className="w-4 h-4" />
@@ -291,6 +294,8 @@ export const Services: React.FC = () => {
                 <p className="text-brand-text/70 text-xs mb-4 line-clamp-2">{project.description}</p>
                 <a
                   href={project.link}
+                  target={project.target}
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-cyan-400 font-bold text-sm"
                 >
                   Live Preview <ExternalLink className="w-3 h-3" />
@@ -364,8 +369,8 @@ export const Services: React.FC = () => {
                 ))}
               </ul>
 
-              <a
-                href={`/contact?plan=${encodeURIComponent(plan.planValue)}`}
+              <Link
+                to={`/contact?plan=${encodeURIComponent(plan.planValue)}`}
                 className={cn(
                   "w-full py-4 rounded-xl font-bold text-center transition-all duration-300",
                   plan.highlight
@@ -374,7 +379,7 @@ export const Services: React.FC = () => {
                 )}
               >
                 Choose Plan
-              </a>
+              </Link>
             </motion.div>
           ))}
         </div>
@@ -390,13 +395,13 @@ export const Services: React.FC = () => {
             <p className="text-brand-text/70 text-lg md:text-xl max-w-2xl mx-auto mb-12">
               We love tackling unique challenges. Tell us about your project and let's find the perfect solution.
             </p>
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition-all hover:scale-105"
             >
               Get in Touch
               <ArrowRight className="w-6 h-6" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

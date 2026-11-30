@@ -60,13 +60,18 @@ export const Footer: React.FC = () => {
           <div className="text-center">
             <h4 className="text-brand-text font-bold mb-6 tracking-wide">Quick Links</h4>
             <ul className="space-y-4">
-              {['Home', 'About Us', 'Services', 'Contact'].map((item) => (
-                <li key={item}>
+              {[
+                { label: 'Home', to: '/' },
+                { label: 'About Us', to: '/about' },
+                { label: 'Services', to: '/services' },
+                { label: 'Contact', to: '/contact' },
+              ].map((item) => (
+                <li key={item.label}>
                   <Link
-                    to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`}
+                    to={item.to}
                     className="group relative text-brand-text/70 hover:text-cyan-400 text-sm transition-colors inline-flex overflow-hidden"
                   >
-                    {item}
+                    {item.label}
                     <span className="absolute left-0 bottom-0 w-full h-[1px] bg-cyan-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
                   </Link>
                 </li>

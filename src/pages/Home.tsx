@@ -123,8 +123,8 @@ export const Home: React.FC = () => {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
-              <Link
-                to="https://vings-tech-project-hub.vercel.app/"
+              <a
+                href="https://vings-tech-project-hub.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
@@ -150,7 +150,7 @@ export const Home: React.FC = () => {
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   ↗
                 </span>
-              </Link>
+              </a>
               <Link
                 to="/services"
                 className="w-full sm:w-auto bg-brand-card/60 backdrop-blur-md border border-brand-border/50 text-brand-text px-7 py-3.5 rounded-full font-bold text-base md:text-lg hover:border-blue-500/30 hover:bg-brand-card transition-all flex items-center justify-center"

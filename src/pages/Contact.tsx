@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, MessageSquare, Plus, Minus, Instagram } from 'lucide-react';
+import { Mail, MessageSquare, Plus, Minus, Instagram, ChevronDown } from 'lucide-react';
 import { cn } from '../utils/cn';
-import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
@@ -34,11 +34,8 @@ const planOptions = [
 
 export const Contact: React.FC = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-
-  // Read initial plan from URL if available
-  const initialPlan = typeof window !== 'undefined'
-    ? new URLSearchParams(window.location.search).get('plan')
-    : null;
+  const [searchParams] = useSearchParams();
+  const initialPlan = searchParams.get('plan');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -47,12 +44,18 @@ export const Contact: React.FC = () => {
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  useEffect(() => {
+    if (initialPlan) {
+      setFormData((prev) => ({ ...prev, subject: initialPlan }));
+    }
+  }, [initialPlan]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const encodedMessage = encodeURIComponent(
       `hi vings tech I'm ${formData.name}\ni visited your website and need to know more about the ${formData.subject} plan what time should you available to discuss these `
     );
-    window.open(`https://wa.me/+971545490918?text=${encodedMessage}`, '_blank');
+    window.open(`https://wa.me/+971545490918?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
