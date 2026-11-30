@@ -108,7 +108,7 @@ const projects = [
 const pricingPlans = [
   {
     title: 'Business Website',
-    price: '3999',
+    price: '399 AED',
     planValue: 'Standard Business Website',
     description: 'Perfect for small to medium businesses looking for a professional online presence.',
     features: [
@@ -124,7 +124,7 @@ const pricingPlans = [
   },
   {
     title: 'Website Refurbishing',
-    price: '1999',
+    price: '199 AED',
     planValue: 'Website Refurbishing',
     description: 'Give your existing website a modern makeover and better performance.',
     features: [
@@ -140,7 +140,7 @@ const pricingPlans = [
   },
   {
     title: 'Branding & Logo',
-    price: '1499',
+    price: '149 AED',
     planValue: 'Branding & Logo Design',
     description: 'Complete visual identity for your brand to stand out from the competition.',
     features: [
@@ -156,12 +156,12 @@ const pricingPlans = [
   },
   {
     title: 'Student Portfolio',
-    price: '999 / 1499',
+    price: '99 / 149 AED',
     planValue: 'Student Portfolio Basic',
     description: 'Special discounted rates for students to kickstart their professional journey.',
     features: [
-      '₹999: 1 Free App Deployment',
-      '₹1499: 2 Free App Deployments',
+      '99 AED: 1 Free App Deployment',
+      '149 AED: 2 Free App Deployments',
       'Modern Tech Stack',
       'Resume Integration',
       'Priority Support',
@@ -327,8 +327,8 @@ export const Services: React.FC = () => {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className={cn(
                 "relative p-8 rounded-[2rem] bg-brand-card border transition-all duration-500 flex flex-col h-full",
-                plan.highlight 
-                  ? "border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/50" 
+                plan.highlight
+                  ? "border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/50"
                   : "border-brand-border hover:border-brand-text/20"
               )}
             >
@@ -350,7 +350,7 @@ export const Services: React.FC = () => {
 
               <div className="mb-8">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-sm font-bold text-brand-text/60">₹</span>
+                  <span className="text-sm font-bold text-brand-text/60"></span>
                   <span className="text-4xl font-black">{plan.price}</span>
                 </div>
               </div>

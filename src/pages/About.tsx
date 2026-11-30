@@ -19,7 +19,7 @@ const processSteps = [
     icon: Target,
   },
   {
-    title: 'Launch',
+    title: 'Deploy',
     description: 'After rigorous testing, we deploy your project and provide ongoing support to ensure long-term success.',
     icon: Rocket,
   },

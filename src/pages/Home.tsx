@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useInView, AnimatePresence } from 'motion/react';
-import { ArrowRight, Code, Palette, Rocket, GraduationCap, Building2, Zap, Shield, Globe, X } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Code, Palette, Rocket, GraduationCap, Building2, Zap, Shield, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '../utils/cn';
-import { Logo } from '../components/Logo';
+import { HeroWaveBackground } from '../components/HeroWaveBackground';
+import { RotatingLogo3D } from '../components/RotatingLogo3D';
 
 const services = [
   {
@@ -54,132 +55,43 @@ const stats = [
   { label: 'Startup Launches', value: '10+' },
 ];
 
-const StudentOfferPopup: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-bg/60 backdrop-blur-sm"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ y: 50 }}
-            animate={{ y: 0 }}
-            className="bg-brand-card border border-cyan-500/30 p-8 rounded-[2.5rem] max-w-md w-full relative shadow-[0_0_50px_rgba(6,182,212,0.2)] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 blur-3xl rounded-full -mr-16 -mt-16" />
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/10 blur-3xl rounded-full -ml-16 -mb-16" />
-
-            <button
-              onClick={onClose}
-              className="absolute top-6 right-6 p-2 rounded-full bg-brand-text/5 hover:bg-brand-text/10 transition-colors group"
-            >
-              <X className="w-5 h-5 text-brand-text/50 group-hover:text-brand-text" />
-            </button>
-
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-400/20 flex items-center justify-center mb-6">
-                <GraduationCap className="w-8 h-8 text-cyan-400" />
-              </div>
-
-              <span className="text-cyan-400 font-bold uppercase tracking-widest text-xs mb-3">Special Offer for Students</span>
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">Portfolio Website <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Starting at ₹999</span></h3>
-              <p className="text-brand-text/70 mb-8">
-                Boost your career with a professional portfolio. Includes 1-year free deployment and custom domain setup.
-              </p>
-
-              <div className="flex flex-col w-full gap-3">
-                <Link
-                  to="/services"
-                  onClick={onClose}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold hover:shadow-lg hover:scale-[1.02] transition-all"
-                >
-                  View Plans
-                </Link>
-                <button
-                  onClick={onClose}
-                  className="w-full py-4 rounded-xl bg-brand-text/5 hover:bg-brand-text/10 text-brand-text font-bold transition-all"
-                >
-                  Maybe Later
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
+// Configure your two franchise rectangular logos and destination URLs here
+const franchises = [
+  {
+    name: 'Digirfu',
+    logo: '/digirfu.png',
+    url: 'https://digirfu.com/',
+  },
+  {
+    name: 'CDart',
+    logo: '/cdart.png',
+    url: 'https://cdartuae.com/',
+  },
+];
 
 export const Home: React.FC = () => {
-  const [showPopup, setShowPopup] = useState(false);
-
-  useEffect(() => {
-    // Show popup after 1 second
-    const showTimer = setTimeout(() => {
-      setShowPopup(true);
-      window.history.pushState({ popup: true }, "");
-    }, 1000);
-
-    return () => clearTimeout(showTimer);
-  }, []);
-
-  useEffect(() => {
-    if (showPopup) {
-      // Auto-close after 2 seconds as requested
-      const autoCloseTimer = setTimeout(() => {
-        setShowPopup(false);
-      }, 2000);
-
-      const handlePopState = () => {
-        setShowPopup(false);
-      };
-
-      window.addEventListener('popstate', handlePopState);
-
-      return () => {
-        clearTimeout(autoCloseTimer);
-        window.removeEventListener('popstate', handlePopState);
-      };
-    }
-  }, [showPopup]);
-
-  const closePopup = () => {
-    setShowPopup(false);
-    // If user closes manually, we should ideally go back in history if we pushed state
-    // but just closing is safer to avoid accidental navigation
-  };
+  const heroRef = useRef<HTMLElement>(null);
 
   return (
     <div className="overflow-hidden">
-      <StudentOfferPopup isOpen={showPopup} onClose={closePopup} />
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-4 md:px-6">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full -z-10 overflow-hidden pointer-events-none">
+      <section ref={heroRef} className="relative min-h-[100svh] flex flex-col justify-center pt-24 pb-8 md:pt-28 md:pb-12 px-4 md:px-6 overflow-hidden">
+        {/* 3D Cursor-Reactive Particle Wave + Soft Ambient Gradients */}
+        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <motion.div
-            animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4] }}
+            animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.45, 0.3] }}
             transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/25 blur-[130px] rounded-full"
+            className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/15 blur-[130px] rounded-full"
           />
           <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25] }}
             transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-            className="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-cyan-600/25 blur-[130px] rounded-full"
+            className="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-cyan-600/15 blur-[130px] rounded-full"
           />
-
-          {/* Hero Logo Focus */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.07] scale-150">
-            <Logo height={600} showText={false} />
-          </div>
+          <HeroWaveBackground trackingRef={heroRef} />
         </div>
 
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="max-w-7xl mx-auto w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -189,24 +101,24 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(59,130,246,0.15)]"
+              className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(59,130,246,0.15)]"
             >
               Next-Gen Digital Agency
             </motion.span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold tracking-tight mb-8 leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-bold tracking-tight mb-4 md:mb-5 leading-[1.08]">
               Elevate Your <br />
               <span className="bg-gradient-to-r from-blue-500 via-indigo-400 to-cyan-400 bg-clip-text text-transparent animate-gradient-x">Digital Presence</span>
             </h1>
-            <p className="text-brand-text/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p className="text-brand-text/70 text-base md:text-lg max-w-2xl mx-auto mb-6 md:mb-8 leading-relaxed">
               Vings Tech builds premium websites for students, startups, and small businesses. From portfolios to enterprise solutions, we bring your vision to life.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
               <Link
                 to="/contact"
                 className="relative w-full sm:w-auto group"
               >
                 <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full blur opacity-50 group-hover:opacity-80 transition-opacity duration-300 animate-pulse-slow" />
-                <span className="relative flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-4 rounded-full font-bold text-lg transition-all">
+                <span className="relative flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-7 py-3.5 rounded-full font-bold text-base md:text-lg transition-all">
                   Start Your Project
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
@@ -219,10 +131,10 @@ export const Home: React.FC = () => {
     group
     relative
     w-full sm:w-auto
-    px-8 py-4
+    px-7 py-3.5
     rounded-full
-    font-bold text-lg
-    text-white
+    font-bold text-base md:text-lg
+    text-brand-text
     bg-gradient-to-r from-blue-500/20 to-cyan-500/20
     border border-cyan-400/40
     backdrop-blur-md
@@ -241,7 +153,7 @@ export const Home: React.FC = () => {
               </Link>
               <Link
                 to="/services"
-                className="w-full sm:w-auto bg-brand-card/60 backdrop-blur-md border border-brand-border/50 text-brand-text px-8 py-4 rounded-full font-bold text-lg hover:border-blue-500/30 hover:bg-brand-card transition-all flex items-center justify-center"
+                className="w-full sm:w-auto bg-brand-card/60 backdrop-blur-md border border-brand-border/50 text-brand-text px-7 py-3.5 rounded-full font-bold text-base md:text-lg hover:border-blue-500/30 hover:bg-brand-card transition-all flex items-center justify-center"
               >
                 View Services
               </Link>
@@ -254,17 +166,71 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 max-w-5xl mx-auto"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-10 md:mt-12 max-w-5xl mx-auto"
           >
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="text-center p-6 rounded-2xl bg-brand-card/40 border border-brand-border/30 hover:border-blue-500/30 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)] transition-all duration-300 will-change-transform"
+                className="text-center p-4 md:p-5 rounded-2xl bg-brand-card/40 border border-brand-border/30 hover:border-blue-500/30 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)] transition-all duration-300 will-change-transform"
               >
-                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
-                <div className="text-brand-text/50 text-sm uppercase tracking-wider">{stat.label}</div>
+                <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{stat.value}</div>
+                <div className="text-brand-text/50 text-xs md:text-sm uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Other Franchise Section */}
+      <section className="py-14 px-4 md:px-6 relative">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8"
+          >
+            {franchises.map((franchise, idx) => (
+              <a
+                key={idx}
+                href={franchise.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${franchise.name}`}
+                className="group relative w-[280px] sm:w-[310px] h-[108px] sm:h-[118px] shrink-0 rounded-2xl bg-white border border-slate-200/90 dark:border-white/15 hover:border-blue-500/50 p-4 sm:p-5 flex items-center justify-center overflow-hidden shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_32px_rgba(59,130,246,0.18)] hover:-translate-y-1 transition-all duration-300"
+              >
+                {franchise.logo ? (
+                  <img
+                    src={franchise.logo}
+                    alt={franchise.name}
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    style={{ clipPath: 'inset(1px 1px 1px 2px)' }}
+                  />
+                ) : (
+                  <div className="flex items-center gap-3 text-slate-700 group-hover:text-slate-950 transition-colors">
+                    <span className="text-lg md:text-xl font-display font-bold tracking-wide">
+                      {franchise.name}
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 text-blue-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
+                )}
+              </a>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-8 flex items-center justify-center gap-4 max-w-2xl mx-auto"
+          >
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-border" />
+            <p className="text-center text-sm md:text-base font-semibold tracking-wide text-brand-text/70">
+              checkout our other franchise
+            </p>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-border" />
           </motion.div>
         </div>
       </section>
@@ -409,27 +375,17 @@ export const Home: React.FC = () => {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="aspect-square rounded-2xl md:rounded-3xl bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border border-blue-500/20 p-6 md:p-8 flex items-center justify-center overflow-hidden backdrop-blur-sm">
-              <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-              <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative z-10 text-center"
-              >
-                <div className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent mb-4">100%</div>
-                <div className="text-xl md:text-2xl font-semibold text-brand-text">Client Satisfaction</div>
-              </motion.div>
-            </div>
+            <RotatingLogo3D />
             {/* Decorative elements */}
             <motion.div
               animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-6 -right-6 w-32 h-32 bg-blue-500/30 blur-3xl rounded-full"
+              className="absolute -top-6 -right-6 w-32 h-32 bg-blue-500/30 blur-3xl rounded-full pointer-events-none"
             />
             <motion.div
               animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -bottom-6 -left-6 w-32 h-32 bg-cyan-500/30 blur-3xl rounded-full"
+              className="absolute -bottom-6 -left-6 w-32 h-32 bg-cyan-500/30 blur-3xl rounded-full pointer-events-none"
             />
           </motion.div>
         </div>

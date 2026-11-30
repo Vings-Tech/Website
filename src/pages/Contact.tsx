@@ -24,20 +24,20 @@ const faqs = [
 ];
 
 const planOptions = [
-  { value: 'Standard Business Website', label: 'Standard Business Website', price: '₹3999' },
-  { value: 'Website Refurbishing', label: 'Website Refurbishing', price: '₹1999' },
-  { value: 'Branding & Logo Design', label: 'Branding & Logo Design', price: '₹1499' },
-  { value: 'Student Portfolio Basic', label: 'Student Portfolio Basic', price: '₹999' },
-  { value: 'Student Portfolio Pro', label: 'Student Portfolio Pro', price: '₹1499' },
+  { value: 'Standard Business Website', label: 'Standard Business Website', price: '399 AED' },
+  { value: 'Website Refurbishing', label: 'Website Refurbishing', price: '199 AED' },
+  { value: 'Branding & Logo Design', label: 'Branding & Logo Design', price: '149 AED' },
+  { value: 'Student Portfolio Basic', label: 'Student Portfolio Basic', price: '99 AED' },
+  { value: 'Student Portfolio Pro', label: 'Student Portfolio Pro', price: '149 AED' },
   { value: 'Other Inquiry', label: 'Other Inquiry', price: 'Variable' },
 ];
 
 export const Contact: React.FC = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  
+
   // Read initial plan from URL if available
-  const initialPlan = typeof window !== 'undefined' 
-    ? new URLSearchParams(window.location.search).get('plan') 
+  const initialPlan = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('plan')
     : null;
 
   const [formData, setFormData] = useState({
@@ -52,7 +52,7 @@ export const Contact: React.FC = () => {
     const encodedMessage = encodeURIComponent(
       `hi vings tech I'm ${formData.name}\ni visited your website and need to know more about the ${formData.subject} plan what time should you available to discuss these `
     );
-    window.open(`https://wa.me/+918778264166?text=${encodedMessage}`, '_blank');
+    window.open(`https://wa.me/+971545490918?text=${encodedMessage}`, '_blank');
   };
 
   return (
@@ -116,7 +116,7 @@ export const Contact: React.FC = () => {
                 </motion.a>
 
                 <motion.a
-                  href="https://ig.me/m/vingstech.in"
+                  href="https://ig.me/m/vingstechofficial"
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20 }}
@@ -133,7 +133,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <div className="relative z-10">
                     <h4 className="text-xl font-bold mb-2 group-hover:text-pink-500 transition-colors">Instagram</h4>
-                    <span className="text-brand-text/70 block text-sm">@vingstech.in</span>
+                    <span className="text-brand-text/70 block text-sm">@vingstechofficial</span>
                   </div>
                 </motion.a>
               </div>
@@ -171,8 +171,8 @@ export const Contact: React.FC = () => {
 
                   <div className="space-y-2 relative">
                     <label className="text-sm font-bold text-brand-text/60 ml-1">Subject / Website Plan</label>
-                    
-                    <div 
+
+                    <div
                       onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                       className="w-full px-6 py-4 rounded-2xl bg-brand-bg/50 border border-brand-border hover:border-blue-500/50 cursor-pointer flex items-center justify-between transition-all group"
                     >
@@ -208,8 +208,8 @@ export const Contact: React.FC = () => {
                                 }}
                                 className={cn(
                                   "px-6 py-3 cursor-pointer transition-all flex items-center justify-between group",
-                                  formData.subject === plan.value 
-                                    ? "bg-blue-500/10 border-l-2 border-blue-500" 
+                                  formData.subject === plan.value
+                                    ? "bg-blue-500/10 border-l-2 border-blue-500"
                                     : "hover:bg-brand-text/5 border-l-2 border-transparent hover:border-brand-text/20"
                                 )}
                               >

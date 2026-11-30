@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/vings-tech/"
+                href="https://www.linkedin.com/in/abdulkadarimran/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-brand-text/5 flex items-center justify-center text-brand-text/50 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 hover:shadow-[0_0_15px_rgba(10,102,194,0.3)] transition-all hover:-translate-y-1"
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href="https://www.instagram.com/vingstech.in/"
+                href="https://www.instagram.com/vingstechofficial/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-brand-text/5 flex items-center justify-center text-brand-text/50 hover:text-[#E4405F] hover:bg-[#E4405F]/10 hover:shadow-[0_0_15px_rgba(228,64,95,0.3)] transition-all hover:-translate-y-1"
@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://wa.me/+918778264166"
+                  href="https://wa.me/+971545490918"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 w-full p-4 rounded-xl bg-brand-card/50 hover:bg-brand-card border border-brand-border/30 hover:border-[#25D366]/30 hover:shadow-[0_0_20px_rgba(37,211,102,0.15)] transition-all relative overflow-hidden"
@@ -119,12 +119,12 @@ export const Footer: React.FC = () => {
                   <div className="w-10 h-10 rounded-lg bg-[#25D366]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                     <Phone className="w-5 h-5 text-[#25D366]" />
                   </div>
-                  <span className="text-brand-text/80 text-sm font-medium z-10 group-hover:text-brand-text transition-colors">+91 877 826 4166</span>
+                  <span className="text-brand-text/80 text-sm font-medium z-10 group-hover:text-brand-text transition-colors">+971 54 549 0918</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/vingstech.in/"
+                  href="https://www.instagram.com/vingstechofficial/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 w-full p-4 rounded-xl bg-brand-card/50 hover:bg-brand-card border border-brand-border/30 hover:border-[#E4405F]/30 hover:shadow-[0_0_20px_rgba(228,64,95,0.15)] transition-all relative overflow-hidden"
@@ -133,7 +133,7 @@ export const Footer: React.FC = () => {
                   <div className="w-10 h-10 rounded-lg bg-[#E4405F]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                     <Instagram className="w-5 h-5 text-[#E4405F]" />
                   </div>
-                  <span className="text-brand-text/80 text-sm font-medium z-10 group-hover:text-brand-text transition-colors">@vingstech.in</span>
+                  <span className="text-brand-text/80 text-sm font-medium z-10 group-hover:text-brand-text transition-colors">@vingstechofficial</span>
                 </a>
               </li>
 
